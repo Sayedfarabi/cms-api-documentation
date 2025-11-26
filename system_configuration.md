@@ -10,8 +10,7 @@ The reason for client type configuration is when creating a client so that the s
 
 ##### NOTE:
 
-1.  [USER MANAGEMENT MODULE](https://github.com/hotchpotch-innovations/KausarAssociateServer/blob/main/user_management.md) is dependency on **Common Configuration Module**.
-2.  [USER MANAGEMENT MODULE](https://github.com/hotchpotch-innovations/KausarAssociateServer/blob/main/user_management.md) is dependency on **User Management Configuration Module**.
+1.  [USER MANAGEMENT MODULE](https://github.com/Sayedfarabi/cms-api-documentation/blob/main/user_management.md) is dependency on **System Configuration Module**.
 
 ### API Reference
 
@@ -179,51 +178,48 @@ The reason for business configuration is when creating a business so that the sy
 
 - #### API Key:
 
-| Parameter    | Type     | Description                                    |
-| :----------- | :------- | :--------------------------------------------- |
-| `auth_token` | `string` | **User Role Required :** **`DEV_SUPER_ADMIN`** |
-| `primary_logo`       | `Form-Data` | **Required :** file                            |
-| `secondary_logo`       | `Form-Data` | **Optional :** file                            |
-| `data`       | `Form-Data` | **Required :** data                            |
+| Parameter        | Type        | Description                                    |
+| :--------------- | :---------- | :--------------------------------------------- |
+| `auth_token`     | `string`    | **User Role Required :** **`DEV_SUPER_ADMIN`** |
+| `primary_logo`   | `Form-Data` | **Required :** file                            |
+| `secondary_logo` | `Form-Data` | **Optional :** file                            |
+| `data`           | `Form-Data` | **Required :** data                            |
 
 - #### Sample Request Body:
 
 ```json
 {
-    "business": {
-        "name": "ABC",
-        "descriptions": [
-            "A",
-            "B"
-        ],
-        "email": "check@gmail.com",
-        "web_mail": "info@abc.com",
-        "primary_phone": "01450000000",
-        "secondary_phone": "01450000000",
-        "primary_tel": "4529825222",
-        "secondary_tel": "4529825222",
-        "footer_links": [
-            {
-                "label": "ABC",
-                "url": "https://abcd.com"
-            }
-        ],
-        "footer_get_us": [
-            {
-                "label": "ABC",
-                "url": "https://abcd.com"
-            }
-        ]
-    },
-    "location": {
-        "countryId": "091de05d-1cf7-4d80-9605-3ecad299e8af",
-        "state": "Dhaka",
-        "city": "Uttara",
-        "address_line": "abcd road, sector-03"
-    },
-    "social_links": {
-        "facebook": "https://facebook.com"
-    }
+  "business": {
+    "name": "ABC",
+    "descriptions": ["A", "B"],
+    "email": "check@gmail.com",
+    "web_mail": "info@abc.com",
+    "primary_phone": "01450000000",
+    "secondary_phone": "01450000000",
+    "primary_tel": "4529825222",
+    "secondary_tel": "4529825222",
+    "footer_links": [
+      {
+        "label": "ABC",
+        "url": "https://abcd.com"
+      }
+    ],
+    "footer_get_us": [
+      {
+        "label": "ABC",
+        "url": "https://abcd.com"
+      }
+    ]
+  },
+  "location": {
+    "countryId": "091de05d-1cf7-4d80-9605-3ecad299e8af",
+    "state": "Dhaka",
+    "city": "Uttara",
+    "address_line": "abcd road, sector-03"
+  },
+  "social_links": {
+    "facebook": "https://facebook.com"
+  }
 }
 ```
 
@@ -234,96 +230,93 @@ The reason for business configuration is when creating a business so that the sy
   "success": true,
   "message": "ABC is created successfully!",
   "data": {
-"business": {
-            "id": "095f7b63-3816-40b9-a47b-4fcf5d2ca133",
-            "locationId": "a35338d5-163e-490b-aa81-d7b184e9b8dd",
-            "socialLinkId": "0f6c38dd-5c9f-459e-8433-830a026eeeba",
-            "name": "ABC",
-            "tag_line": null,
-            "descriptions": [
-                "A",
-                "B"
-            ],
-            "primary_logo": {
-                "key": "darul-maqaam/business/logo/KA-blog_image-1730265005952.png",
-                "url": "https://hotch-potch-2016.s3.us-east-2.amazonaws.com/darul-maqaam/business/logo/KA-blog_image-1730265005952.png"
-            },
-            "secondary_logo": null,
-            "email": "check@gmail.com",
-            "web_mail": "info@abc.com",
-            "primary_phone": "01450000000",
-            "secondary_phone": "01450000000",
-            "primary_tel": "4529825222",
-            "secondary_tel": "4529825222",
-            "footer_links": [
-                {
-                    "url": "https://abcd.com",
-                    "label": "ABC"
-                }
-            ],
-            "footer_get_us": [
-                {
-                    "url": "https://abcd.com",
-                    "label": "ABC"
-                }
-            ],
-            "createdAt": "2024-10-30T05:10:05.957Z",
-            "updatedAt": "2024-10-30T05:10:05.957Z",
-            "businessBranches": [
-                {
-                    "id": "088b2e4e-2720-41ef-a31d-b40eba3c9cc3",
-                    "name": "Uttara",
-                    "businessId": "095f7b63-3816-40b9-a47b-4fcf5d2ca133",
-                    "locationId": "51114750-0c45-4b79-b95f-eb13d3aca44e",
-                    "email": "uttara.abc@gmail.com",
-                    "web_mail": "uttara@abc.com.bd",
-                    "primary_phone": "01700000000",
-                    "secondary_phone": null,
-                    "primary_tel": null,
-                    "secondary_tel": null,
-                    "descriptions": [],
-                    "status": "ACTIVATED",
-                    "isDeleted": false,
-                    "createdAt": "2024-10-30T05:15:59.395Z",
-                    "updatedAt": "2024-10-30T05:18:44.164Z"
-                }
-            ],
-            "socialLinks": {
-                "id": "0f6c38dd-5c9f-459e-8433-830a026eeeba",
-                "facebook": "https://facebook.com",
-                "twitter": null,
-                "linkedIn": null,
-                "instagram": null,
-                "youtube": null,
-                "website": null,
-                "isDeleted": false,
-                "createdAt": "2024-10-30T05:10:05.957Z",
-                "updatedAt": "2024-10-30T05:10:05.957Z"
-            }
-        },
-        "location": {
-            "id": "a35338d5-163e-490b-aa81-d7b184e9b8dd",
-            "countryId": "091de05d-1cf7-4d80-9605-3ecad299e8af",
-            "state": "Dhaka",
-            "city": "Uttara",
-            "address_line": "abcd road, sector-03",
-            "createdAt": "2024-10-30T05:10:05.957Z",
-            "updatedAt": "2024-10-30T05:10:05.957Z",
-            "country": {
-                "id": "091de05d-1cf7-4d80-9605-3ecad299e8af",
-                "name": "Bangladesh",
-                "symbol": "https://hotch-potch-2016.s3.us-east-2.amazonaws.com/default/symbol/Bangladesh_Flag.png",
-                "bucket_pathname": "default/symbol/Bangladesh_Flag.png",
-                "currency": "BDT",
-                "code": "088",
-                "iso3": "DB",
-                "phone_code": "+88",
-                "status": "ACTIVATED",
-                "isDeleted": false,
-                "createdAt": "2024-10-20T05:30:37.999Z",
-                "updatedAt": "2024-10-30T05:43:07.363Z"
-            }
+    "business": {
+      "id": "095f7b63-3816-40b9-a47b-4fcf5d2ca133",
+      "locationId": "a35338d5-163e-490b-aa81-d7b184e9b8dd",
+      "socialLinkId": "0f6c38dd-5c9f-459e-8433-830a026eeeba",
+      "name": "ABC",
+      "tag_line": null,
+      "descriptions": ["A", "B"],
+      "primary_logo": {
+        "key": "darul-maqaam/business/logo/KA-blog_image-1730265005952.png",
+        "url": "https://hotch-potch-2016.s3.us-east-2.amazonaws.com/darul-maqaam/business/logo/KA-blog_image-1730265005952.png"
+      },
+      "secondary_logo": null,
+      "email": "check@gmail.com",
+      "web_mail": "info@abc.com",
+      "primary_phone": "01450000000",
+      "secondary_phone": "01450000000",
+      "primary_tel": "4529825222",
+      "secondary_tel": "4529825222",
+      "footer_links": [
+        {
+          "url": "https://abcd.com",
+          "label": "ABC"
         }
+      ],
+      "footer_get_us": [
+        {
+          "url": "https://abcd.com",
+          "label": "ABC"
+        }
+      ],
+      "createdAt": "2024-10-30T05:10:05.957Z",
+      "updatedAt": "2024-10-30T05:10:05.957Z",
+      "businessBranches": [
+        {
+          "id": "088b2e4e-2720-41ef-a31d-b40eba3c9cc3",
+          "name": "Uttara",
+          "businessId": "095f7b63-3816-40b9-a47b-4fcf5d2ca133",
+          "locationId": "51114750-0c45-4b79-b95f-eb13d3aca44e",
+          "email": "uttara.abc@gmail.com",
+          "web_mail": "uttara@abc.com.bd",
+          "primary_phone": "01700000000",
+          "secondary_phone": null,
+          "primary_tel": null,
+          "secondary_tel": null,
+          "descriptions": [],
+          "status": "ACTIVATED",
+          "isDeleted": false,
+          "createdAt": "2024-10-30T05:15:59.395Z",
+          "updatedAt": "2024-10-30T05:18:44.164Z"
+        }
+      ],
+      "socialLinks": {
+        "id": "0f6c38dd-5c9f-459e-8433-830a026eeeba",
+        "facebook": "https://facebook.com",
+        "twitter": null,
+        "linkedIn": null,
+        "instagram": null,
+        "youtube": null,
+        "website": null,
+        "isDeleted": false,
+        "createdAt": "2024-10-30T05:10:05.957Z",
+        "updatedAt": "2024-10-30T05:10:05.957Z"
+      }
+    },
+    "location": {
+      "id": "a35338d5-163e-490b-aa81-d7b184e9b8dd",
+      "countryId": "091de05d-1cf7-4d80-9605-3ecad299e8af",
+      "state": "Dhaka",
+      "city": "Uttara",
+      "address_line": "abcd road, sector-03",
+      "createdAt": "2024-10-30T05:10:05.957Z",
+      "updatedAt": "2024-10-30T05:10:05.957Z",
+      "country": {
+        "id": "091de05d-1cf7-4d80-9605-3ecad299e8af",
+        "name": "Bangladesh",
+        "symbol": "https://hotch-potch-2016.s3.us-east-2.amazonaws.com/default/symbol/Bangladesh_Flag.png",
+        "bucket_pathname": "default/symbol/Bangladesh_Flag.png",
+        "currency": "BDT",
+        "code": "088",
+        "iso3": "DB",
+        "phone_code": "+88",
+        "status": "ACTIVATED",
+        "isDeleted": false,
+        "createdAt": "2024-10-20T05:30:37.999Z",
+        "updatedAt": "2024-10-30T05:43:07.363Z"
+      }
+    }
   }
 }
 ```
@@ -337,104 +330,99 @@ The reason for business configuration is when creating a business so that the sy
 
 ```json
 {
-    "success": true,
-    "message": "ABC is fetched successfully!",
-    "data": {
-        "business": {
-            "id": "095f7b63-3816-40b9-a47b-4fcf5d2ca133",
-            "locationId": "a35338d5-163e-490b-aa81-d7b184e9b8dd",
-            "socialLinkId": "0f6c38dd-5c9f-459e-8433-830a026eeeba",
-            "name": "ABC",
-            "tag_line": null,
-            "descriptions": [
-                "A",
-                "B"
-            ],
-            "primary_logo": {
-                "key": "darul-maqaam/business/logo/KA-blog_image-1730265005952.png",
-                "url": "https://hotch-potch-2016.s3.us-east-2.amazonaws.com/darul-maqaam/business/logo/KA-blog_image-1730265005952.png"
-            },
-            "secondary_logo": null,
-            "email": "check@gmail.com",
-            "web_mail": "info@abc.com",
-            "primary_phone": "01450000000",
-            "secondary_phone": "01450000000",
-            "primary_tel": "4529825222",
-            "secondary_tel": "4529825222",
-            "footer_links": [
-                {
-                    "url": "https://abcd.com",
-                    "label": "ABC"
-                }
-            ],
-            "footer_get_us": [
-                {
-                    "url": "https://abcd.com",
-                    "label": "ABC"
-                }
-            ],
-            "createdAt": "2024-10-30T05:10:05.957Z",
-            "updatedAt": "2024-10-30T05:10:05.957Z",
-            "businessBranches": [
-                {
-                    "id": "088b2e4e-2720-41ef-a31d-b40eba3c9cc3",
-                    "name": "Uttara",
-                    "businessId": "095f7b63-3816-40b9-a47b-4fcf5d2ca133",
-                    "locationId": "51114750-0c45-4b79-b95f-eb13d3aca44e",
-                    "email": "uttara.abc@gmail.com",
-                    "web_mail": "uttara@abc.com.bd",
-                    "primary_phone": "01700000000",
-                    "secondary_phone": null,
-                    "primary_tel": null,
-                    "secondary_tel": null,
-                    "descriptions": [],
-                    "status": "ACTIVATED",
-                    "isDeleted": false,
-                    "createdAt": "2024-10-30T05:15:59.395Z",
-                    "updatedAt": "2024-10-30T05:18:44.164Z"
-                }
-            ],
-            "socialLinks": {
-                "id": "0f6c38dd-5c9f-459e-8433-830a026eeeba",
-                "facebook": "https://facebook.com",
-                "twitter": null,
-                "linkedIn": null,
-                "instagram": null,
-                "youtube": null,
-                "website": null,
-                "isDeleted": false,
-                "createdAt": "2024-10-30T05:10:05.957Z",
-                "updatedAt": "2024-10-30T05:10:05.957Z"
-            }
-        },
-        "location": {
-            "id": "a35338d5-163e-490b-aa81-d7b184e9b8dd",
-            "countryId": "091de05d-1cf7-4d80-9605-3ecad299e8af",
-            "state": "Dhaka",
-            "city": "Uttara",
-            "address_line": "abcd road, sector-03",
-            "createdAt": "2024-10-30T05:10:05.957Z",
-            "updatedAt": "2024-10-30T05:10:05.957Z",
-            "country": {
-                "id": "091de05d-1cf7-4d80-9605-3ecad299e8af",
-                "name": "Bangladesh",
-                "symbol": "https://hotch-potch-2016.s3.us-east-2.amazonaws.com/default/symbol/Bangladesh_Flag.png",
-                "bucket_pathname": "default/symbol/Bangladesh_Flag.png",
-                "currency": "BDT",
-                "code": "088",
-                "iso3": "DB",
-                "phone_code": "+88",
-                "status": "ACTIVATED",
-                "isDeleted": false,
-                "createdAt": "2024-10-20T05:30:37.999Z",
-                "updatedAt": "2024-10-30T05:43:07.363Z"
-            }
+  "success": true,
+  "message": "ABC is fetched successfully!",
+  "data": {
+    "business": {
+      "id": "095f7b63-3816-40b9-a47b-4fcf5d2ca133",
+      "locationId": "a35338d5-163e-490b-aa81-d7b184e9b8dd",
+      "socialLinkId": "0f6c38dd-5c9f-459e-8433-830a026eeeba",
+      "name": "ABC",
+      "tag_line": null,
+      "descriptions": ["A", "B"],
+      "primary_logo": {
+        "key": "darul-maqaam/business/logo/KA-blog_image-1730265005952.png",
+        "url": "https://hotch-potch-2016.s3.us-east-2.amazonaws.com/darul-maqaam/business/logo/KA-blog_image-1730265005952.png"
+      },
+      "secondary_logo": null,
+      "email": "check@gmail.com",
+      "web_mail": "info@abc.com",
+      "primary_phone": "01450000000",
+      "secondary_phone": "01450000000",
+      "primary_tel": "4529825222",
+      "secondary_tel": "4529825222",
+      "footer_links": [
+        {
+          "url": "https://abcd.com",
+          "label": "ABC"
         }
+      ],
+      "footer_get_us": [
+        {
+          "url": "https://abcd.com",
+          "label": "ABC"
+        }
+      ],
+      "createdAt": "2024-10-30T05:10:05.957Z",
+      "updatedAt": "2024-10-30T05:10:05.957Z",
+      "businessBranches": [
+        {
+          "id": "088b2e4e-2720-41ef-a31d-b40eba3c9cc3",
+          "name": "Uttara",
+          "businessId": "095f7b63-3816-40b9-a47b-4fcf5d2ca133",
+          "locationId": "51114750-0c45-4b79-b95f-eb13d3aca44e",
+          "email": "uttara.abc@gmail.com",
+          "web_mail": "uttara@abc.com.bd",
+          "primary_phone": "01700000000",
+          "secondary_phone": null,
+          "primary_tel": null,
+          "secondary_tel": null,
+          "descriptions": [],
+          "status": "ACTIVATED",
+          "isDeleted": false,
+          "createdAt": "2024-10-30T05:15:59.395Z",
+          "updatedAt": "2024-10-30T05:18:44.164Z"
+        }
+      ],
+      "socialLinks": {
+        "id": "0f6c38dd-5c9f-459e-8433-830a026eeeba",
+        "facebook": "https://facebook.com",
+        "twitter": null,
+        "linkedIn": null,
+        "instagram": null,
+        "youtube": null,
+        "website": null,
+        "isDeleted": false,
+        "createdAt": "2024-10-30T05:10:05.957Z",
+        "updatedAt": "2024-10-30T05:10:05.957Z"
+      }
+    },
+    "location": {
+      "id": "a35338d5-163e-490b-aa81-d7b184e9b8dd",
+      "countryId": "091de05d-1cf7-4d80-9605-3ecad299e8af",
+      "state": "Dhaka",
+      "city": "Uttara",
+      "address_line": "abcd road, sector-03",
+      "createdAt": "2024-10-30T05:10:05.957Z",
+      "updatedAt": "2024-10-30T05:10:05.957Z",
+      "country": {
+        "id": "091de05d-1cf7-4d80-9605-3ecad299e8af",
+        "name": "Bangladesh",
+        "symbol": "https://hotch-potch-2016.s3.us-east-2.amazonaws.com/default/symbol/Bangladesh_Flag.png",
+        "bucket_pathname": "default/symbol/Bangladesh_Flag.png",
+        "currency": "BDT",
+        "code": "088",
+        "iso3": "DB",
+        "phone_code": "+88",
+        "status": "ACTIVATED",
+        "isDeleted": false,
+        "createdAt": "2024-10-20T05:30:37.999Z",
+        "updatedAt": "2024-10-30T05:43:07.363Z"
+      }
     }
+  }
 }
 ```
-
-
 
 ### (d) Update business
 
@@ -446,18 +434,18 @@ The reason for business configuration is when creating a business so that the sy
 | Parameter    | Type     | Description                                    |
 | :----------- | :------- | :--------------------------------------------- |
 | `auth_token` | `string` | **User Role Required :** **`DEV_SUPER_ADMIN`** |
-| `auth_token` | `string` | **User Role Required :** **`SUPER_ADMIN`** |
+| `auth_token` | `string` | **User Role Required :** **`SUPER_ADMIN`**     |
 
 - #### Sample Request Body:
 
 ```json
 {
-    "business" : {
-        "name" : "XYZ",
-        "email" : "xyz@gmail.com",
-        "primary_phone" : "01758474747",
-        "primary_tel" : "+889985458545"
-    }
+  "business": {
+    "name": "XYZ",
+    "email": "xyz@gmail.com",
+    "primary_phone": "01758474747",
+    "primary_tel": "+889985458545"
+  }
 }
 ```
 
@@ -465,44 +453,41 @@ The reason for business configuration is when creating a business so that the sy
 
 ```json
 {
-    "success": true,
-    "message": "XYZ is updated successfully!",
-    "data": {
-        "id": "095f7b63-3816-40b9-a47b-4fcf5d2ca133",
-        "locationId": "a35338d5-163e-490b-aa81-d7b184e9b8dd",
-        "socialLinkId": "0f6c38dd-5c9f-459e-8433-830a026eeeba",
-        "name": "XYZ",
-        "tag_line": null,
-        "descriptions": [
-            "A",
-            "B"
-        ],
-        "primary_logo": {
-            "key": "darul-maqaam/business/logo/KA-blog_image-1730265005952.png",
-            "url": "https://hotch-potch-2016.s3.us-east-2.amazonaws.com/darul-maqaam/business/logo/KA-blog_image-1730265005952.png"
-        },
-        "secondary_logo": null,
-        "email": "xyz@gmail.com",
-        "web_mail": "info@abc.com",
-        "primary_phone": "01758474747",
-        "secondary_phone": "01450000000",
-        "primary_tel": "+889985458545",
-        "secondary_tel": "4529825222",
-        "footer_links": [
-            {
-                "url": "https://abcd.com",
-                "label": "ABC"
-            }
-        ],
-        "footer_get_us": [
-            {
-                "url": "https://abcd.com",
-                "label": "ABC"
-            }
-        ],
-        "createdAt": "2024-10-30T05:10:05.957Z",
-        "updatedAt": "2024-10-30T08:44:27.471Z"
-    }
+  "success": true,
+  "message": "XYZ is updated successfully!",
+  "data": {
+    "id": "095f7b63-3816-40b9-a47b-4fcf5d2ca133",
+    "locationId": "a35338d5-163e-490b-aa81-d7b184e9b8dd",
+    "socialLinkId": "0f6c38dd-5c9f-459e-8433-830a026eeeba",
+    "name": "XYZ",
+    "tag_line": null,
+    "descriptions": ["A", "B"],
+    "primary_logo": {
+      "key": "darul-maqaam/business/logo/KA-blog_image-1730265005952.png",
+      "url": "https://hotch-potch-2016.s3.us-east-2.amazonaws.com/darul-maqaam/business/logo/KA-blog_image-1730265005952.png"
+    },
+    "secondary_logo": null,
+    "email": "xyz@gmail.com",
+    "web_mail": "info@abc.com",
+    "primary_phone": "01758474747",
+    "secondary_phone": "01450000000",
+    "primary_tel": "+889985458545",
+    "secondary_tel": "4529825222",
+    "footer_links": [
+      {
+        "url": "https://abcd.com",
+        "label": "ABC"
+      }
+    ],
+    "footer_get_us": [
+      {
+        "url": "https://abcd.com",
+        "label": "ABC"
+      }
+    ],
+    "createdAt": "2024-10-30T05:10:05.957Z",
+    "updatedAt": "2024-10-30T08:44:27.471Z"
+  }
 }
 ```
 
@@ -513,66 +498,60 @@ The reason for business configuration is when creating a business so that the sy
 
 - #### API Key:
 
-| Parameter    | Type     | Description                                    |
-| :----------- | :------- | :--------------------------------------------- |
-| `auth_token` | `string` | **User Role Required :** **`DEV_SUPER_ADMIN`** |
-| `primary_logo`       | `Form-Data` | **Optional :** file                            |
-| `secondary_logo`       | `Form-Data` | **Optional :** file                            |
-| `data`       | `Form-Data` | **Required :** data                            |
-
+| Parameter        | Type        | Description                                    |
+| :--------------- | :---------- | :--------------------------------------------- |
+| `auth_token`     | `string`    | **User Role Required :** **`DEV_SUPER_ADMIN`** |
+| `primary_logo`   | `Form-Data` | **Optional :** file                            |
+| `secondary_logo` | `Form-Data` | **Optional :** file                            |
+| `data`           | `Form-Data` | **Required :** data                            |
 
 - #### Sample Request Body:
 
 ```json
 {
-    "previous_primary_key" : "darul-maqaam/business/logo/KA-blog_image-1730265005952.png",
+  "previous_primary_key": "darul-maqaam/business/logo/KA-blog_image-1730265005952.png"
 }
 ```
-
-
 
 - #### Response:
 
 ```json
 {
-    "success": true,
-    "message": "XYZ logo changed successfully!",
-    "data": {
-        "id": "095f7b63-3816-40b9-a47b-4fcf5d2ca133",
-        "locationId": "a35338d5-163e-490b-aa81-d7b184e9b8dd",
-        "socialLinkId": "0f6c38dd-5c9f-459e-8433-830a026eeeba",
-        "name": "XYZ",
-        "tag_line": null,
-        "descriptions": [
-            "A",
-            "B"
-        ],
-        "primary_logo": {
-            "key": "darul-maqaam/business/logo/KA-KA-Logo-1730278540853.png",
-            "url": "https://hotch-potch-2016.s3.us-east-2.amazonaws.com/darul-maqaam/business/logo/KA-KA-Logo-1730278540853.png"
-        },
-        "secondary_logo": null,
-        "email": "xyz@gmail.com",
-        "web_mail": "info@abc.com",
-        "primary_phone": "01758474747",
-        "secondary_phone": "01450000000",
-        "primary_tel": "+889985458545",
-        "secondary_tel": "4529825222",
-        "footer_links": [
-            {
-                "url": "https://abcd.com",
-                "label": "ABC"
-            }
-        ],
-        "footer_get_us": [
-            {
-                "url": "https://abcd.com",
-                "label": "ABC"
-            }
-        ],
-        "createdAt": "2024-10-30T05:10:05.957Z",
-        "updatedAt": "2024-10-30T08:55:44.354Z"
-    }
+  "success": true,
+  "message": "XYZ logo changed successfully!",
+  "data": {
+    "id": "095f7b63-3816-40b9-a47b-4fcf5d2ca133",
+    "locationId": "a35338d5-163e-490b-aa81-d7b184e9b8dd",
+    "socialLinkId": "0f6c38dd-5c9f-459e-8433-830a026eeeba",
+    "name": "XYZ",
+    "tag_line": null,
+    "descriptions": ["A", "B"],
+    "primary_logo": {
+      "key": "darul-maqaam/business/logo/KA-KA-Logo-1730278540853.png",
+      "url": "https://hotch-potch-2016.s3.us-east-2.amazonaws.com/darul-maqaam/business/logo/KA-KA-Logo-1730278540853.png"
+    },
+    "secondary_logo": null,
+    "email": "xyz@gmail.com",
+    "web_mail": "info@abc.com",
+    "primary_phone": "01758474747",
+    "secondary_phone": "01450000000",
+    "primary_tel": "+889985458545",
+    "secondary_tel": "4529825222",
+    "footer_links": [
+      {
+        "url": "https://abcd.com",
+        "label": "ABC"
+      }
+    ],
+    "footer_get_us": [
+      {
+        "url": "https://abcd.com",
+        "label": "ABC"
+      }
+    ],
+    "createdAt": "2024-10-30T05:10:05.957Z",
+    "updatedAt": "2024-10-30T08:55:44.354Z"
+  }
 }
 ```
 
@@ -591,24 +570,24 @@ The reason for business configuration is when creating a business so that the sy
 | Parameter    | Type     | Description                                    |
 | :----------- | :------- | :--------------------------------------------- |
 | `auth_token` | `string` | **User Role Required :** **`DEV_SUPER_ADMIN`** |
-| `auth_token` | `string` | **User Role Required :** **`SUPER_ADMIN`** |
+| `auth_token` | `string` | **User Role Required :** **`SUPER_ADMIN`**     |
 
 - #### Sample Request Body:
 
 ```json
 {
-    "branch": {
-        "name": "Uttara",
-        "email": "uttara.abc@gmail.com",
-        "web_mail": "uttara@abc.com.bd",
-        "primary_phone": "01700000000"
-    },
-    "location": {
-        "countryId": "091de05d-1cf7-4d80-9605-3ecad299e8af",
-        "state": "Dhaka",
-        "city": "Uttara",
-        "address_line": "abcd road, sector-03"
-    }
+  "branch": {
+    "name": "Uttara",
+    "email": "uttara.abc@gmail.com",
+    "web_mail": "uttara@abc.com.bd",
+    "primary_phone": "01700000000"
+  },
+  "location": {
+    "countryId": "091de05d-1cf7-4d80-9605-3ecad299e8af",
+    "state": "Dhaka",
+    "city": "Uttara",
+    "address_line": "abcd road, sector-03"
+  }
 }
 ```
 
@@ -616,84 +595,81 @@ The reason for business configuration is when creating a business so that the sy
 
 ```json
 {
-    "success": true,
-    "message": "Branch is create successfully!",
-    "data": {
-        "id": "088b2e4e-2720-41ef-a31d-b40eba3c9cc3",
-        "name": "Uttara",
-        "businessId": "095f7b63-3816-40b9-a47b-4fcf5d2ca133",
-        "locationId": "51114750-0c45-4b79-b95f-eb13d3aca44e",
-        "email": "uttara.abc@gmail.com",
-        "web_mail": "uttara@abc.com.bd",
-        "primary_phone": "01700000000",
-        "secondary_phone": null,
-        "primary_tel": null,
-        "secondary_tel": null,
-        "summary": "",
+  "success": true,
+  "message": "Branch is create successfully!",
+  "data": {
+    "id": "088b2e4e-2720-41ef-a31d-b40eba3c9cc3",
+    "name": "Uttara",
+    "businessId": "095f7b63-3816-40b9-a47b-4fcf5d2ca133",
+    "locationId": "51114750-0c45-4b79-b95f-eb13d3aca44e",
+    "email": "uttara.abc@gmail.com",
+    "web_mail": "uttara@abc.com.bd",
+    "primary_phone": "01700000000",
+    "secondary_phone": null,
+    "primary_tel": null,
+    "secondary_tel": null,
+    "summary": "",
+    "status": "ACTIVATED",
+    "isDeleted": false,
+    "createdAt": "2024-10-30T05:15:59.395Z",
+    "updatedAt": "2024-10-30T05:18:44.164Z",
+    "business": {
+      "id": "095f7b63-3816-40b9-a47b-4fcf5d2ca133",
+      "locationId": "a35338d5-163e-490b-aa81-d7b184e9b8dd",
+      "socialLinkId": "0f6c38dd-5c9f-459e-8433-830a026eeeba",
+      "name": "XYZ",
+      "tag_line": null,
+      "descriptions": ["A", "B"],
+      "primary_logo": {
+        "key": "darul-maqaam/business/logo/KA-KA-Logo-1730278540853.png",
+        "url": "https://hotch-potch-2016.s3.us-east-2.amazonaws.com/darul-maqaam/business/logo/KA-KA-Logo-1730278540853.png"
+      },
+      "secondary_logo": null,
+      "email": "xyz@gmail.com",
+      "web_mail": "info@abc.com",
+      "primary_phone": "01758474747",
+      "secondary_phone": "01450000000",
+      "primary_tel": "+889985458545",
+      "secondary_tel": "4529825222",
+      "footer_links": [
+        {
+          "url": "https://abcd.com",
+          "label": "ABC"
+        }
+      ],
+      "footer_get_us": [
+        {
+          "url": "https://abcd.com",
+          "label": "ABC"
+        }
+      ],
+      "createdAt": "2024-10-30T05:10:05.957Z",
+      "updatedAt": "2024-10-30T08:55:44.354Z"
+    },
+    "location": {
+      "id": "51114750-0c45-4b79-b95f-eb13d3aca44e",
+      "countryId": "091de05d-1cf7-4d80-9605-3ecad299e8af",
+      "state": "Dhaka",
+      "city": "Uttara",
+      "address_line": "abcd road, sector-03",
+      "createdAt": "2024-10-30T05:15:59.395Z",
+      "updatedAt": "2024-10-30T05:15:59.395Z",
+      "country": {
+        "id": "091de05d-1cf7-4d80-9605-3ecad299e8af",
+        "name": "Bangladesh",
+        "symbol": "https://hotch-potch-2016.s3.us-east-2.amazonaws.com/default/symbol/Bangladesh_Flag.png",
+        "bucket_pathname": "default/symbol/Bangladesh_Flag.png",
+        "currency": "BDT",
+        "code": "088",
+        "iso3": "DB",
+        "phone_code": "+88",
         "status": "ACTIVATED",
         "isDeleted": false,
-        "createdAt": "2024-10-30T05:15:59.395Z",
-        "updatedAt": "2024-10-30T05:18:44.164Z",
-        "business": {
-            "id": "095f7b63-3816-40b9-a47b-4fcf5d2ca133",
-            "locationId": "a35338d5-163e-490b-aa81-d7b184e9b8dd",
-            "socialLinkId": "0f6c38dd-5c9f-459e-8433-830a026eeeba",
-            "name": "XYZ",
-            "tag_line": null,
-            "descriptions": [
-                "A",
-                "B"
-            ],
-            "primary_logo": {
-                "key": "darul-maqaam/business/logo/KA-KA-Logo-1730278540853.png",
-                "url": "https://hotch-potch-2016.s3.us-east-2.amazonaws.com/darul-maqaam/business/logo/KA-KA-Logo-1730278540853.png"
-            },
-            "secondary_logo": null,
-            "email": "xyz@gmail.com",
-            "web_mail": "info@abc.com",
-            "primary_phone": "01758474747",
-            "secondary_phone": "01450000000",
-            "primary_tel": "+889985458545",
-            "secondary_tel": "4529825222",
-            "footer_links": [
-                {
-                    "url": "https://abcd.com",
-                    "label": "ABC"
-                }
-            ],
-            "footer_get_us": [
-                {
-                    "url": "https://abcd.com",
-                    "label": "ABC"
-                }
-            ],
-            "createdAt": "2024-10-30T05:10:05.957Z",
-            "updatedAt": "2024-10-30T08:55:44.354Z"
-        },
-        "location": {
-            "id": "51114750-0c45-4b79-b95f-eb13d3aca44e",
-            "countryId": "091de05d-1cf7-4d80-9605-3ecad299e8af",
-            "state": "Dhaka",
-            "city": "Uttara",
-            "address_line": "abcd road, sector-03",
-            "createdAt": "2024-10-30T05:15:59.395Z",
-            "updatedAt": "2024-10-30T05:15:59.395Z",
-            "country": {
-                "id": "091de05d-1cf7-4d80-9605-3ecad299e8af",
-                "name": "Bangladesh",
-                "symbol": "https://hotch-potch-2016.s3.us-east-2.amazonaws.com/default/symbol/Bangladesh_Flag.png",
-                "bucket_pathname": "default/symbol/Bangladesh_Flag.png",
-                "currency": "BDT",
-                "code": "088",
-                "iso3": "DB",
-                "phone_code": "+88",
-                "status": "ACTIVATED",
-                "isDeleted": false,
-                "createdAt": "2024-10-20T05:30:37.999Z",
-                "updatedAt": "2024-10-30T05:43:07.363Z"
-            }
-        }
+        "createdAt": "2024-10-20T05:30:37.999Z",
+        "updatedAt": "2024-10-30T05:43:07.363Z"
+      }
     }
+  }
 }
 ```
 
@@ -707,126 +683,34 @@ The reason for business configuration is when creating a business so that the sy
 | Parameter    | Type     | Description                                    |
 | :----------- | :------- | :--------------------------------------------- |
 | `auth_token` | `string` | **User Role Required :** **`DEV_SUPER_ADMIN`** |
-| `auth_token` | `string` | **User Role Required :** **`SUPER_ADMIN`** |
+| `auth_token` | `string` | **User Role Required :** **`SUPER_ADMIN`**     |
 
 - #### Query Parameter:
 
-| **Query**    | **Description**                                                                                                                                                                                           |
-| :----------- | :-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `page`       | **(Optional) :** Specifies the page number for paginated results. Default is 1. _`Example: ?page=2`_.                                                                                                     |
-| `limit`      | **(Optional):** Sets the number of items per page. Default is 10. _`Example: ?limit=15`._                                                                                                                 |
-| `sortBy`     | **(Optional) :** Specifies the field by which the results should be sorted. Only applicable to the following fields: _`name`_, _`createdAt`_, _`updatedAt`_. _`Example: ?sortBy=name`_.                   |
-| `sortOrder`  | **(Optional) :** Determines the sorting order, either 'asc' (ascending) or 'desc' (descending). _`Example: ?sortOrder=desc`_.                                                                             |
-| `searchTerm` | **(Optional) :** Specifies the field by which the results should be fetched. Only applicable to the following field: _`name`_. _`Example: ?searchTerm=dhaka`_.                                            |
-| `businessId`  | **(Optional) :** "businessId" field is a character sensitive field which must be fully matched then the results should be fetched. Only applicable to the "businessId" field. _`Example: ?businessId={id}`_. |
-| `status`  | **(Optional) :** "status" field is a character sensitive field which must be fully matched then the results should be fetched. Only applicable to the "status" field. _`Example: ?status=ACTIVATED`_. |
+| **Query**    | **Description**                                                                                                                                                                                              |
+| :----------- | :----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `page`       | **(Optional) :** Specifies the page number for paginated results. Default is 1. _`Example: ?page=2`_.                                                                                                        |
+| `limit`      | **(Optional):** Sets the number of items per page. Default is 10. _`Example: ?limit=15`._                                                                                                                    |
+| `sortBy`     | **(Optional) :** Specifies the field by which the results should be sorted. Only applicable to the following fields: _`name`_, _`createdAt`_, _`updatedAt`_. _`Example: ?sortBy=name`_.                      |
+| `sortOrder`  | **(Optional) :** Determines the sorting order, either 'asc' (ascending) or 'desc' (descending). _`Example: ?sortOrder=desc`_.                                                                                |
+| `searchTerm` | **(Optional) :** Specifies the field by which the results should be fetched. Only applicable to the following field: _`name`_. _`Example: ?searchTerm=dhaka`_.                                               |
+| `businessId` | **(Optional) :** "businessId" field is a character sensitive field which must be fully matched then the results should be fetched. Only applicable to the "businessId" field. _`Example: ?businessId={id}`_. |
+| `status`     | **(Optional) :** "status" field is a character sensitive field which must be fully matched then the results should be fetched. Only applicable to the "status" field. _`Example: ?status=ACTIVATED`_.        |
 
 - #### Response:
 
 ```json
 {
-    "success": true,
-    "message": "Branches are fetched successfully!",
-    "data": {
-        "meta": {
-            "page": 1,
-            "limit": 10,
-            "total": 1
-        },
-        "data": [
-            {
-                "id": "088b2e4e-2720-41ef-a31d-b40eba3c9cc3",
-                "name": "Uttara",
-                "businessId": "095f7b63-3816-40b9-a47b-4fcf5d2ca133",
-                "locationId": "51114750-0c45-4b79-b95f-eb13d3aca44e",
-                "email": "uttara.abc@gmail.com",
-                "web_mail": "uttara@abc.com.bd",
-                "primary_phone": "01700000000",
-                "secondary_phone": null,
-                "primary_tel": null,
-                "secondary_tel": null,
-                "summary": "",
-                "status": "ACTIVATED",
-                "isDeleted": false,
-                "createdAt": "2024-10-30T05:15:59.395Z",
-                "updatedAt": "2024-10-30T05:18:44.164Z",
-                "business": {
-                    "id": "095f7b63-3816-40b9-a47b-4fcf5d2ca133",
-                    "locationId": "a35338d5-163e-490b-aa81-d7b184e9b8dd",
-                    "socialLinkId": "0f6c38dd-5c9f-459e-8433-830a026eeeba",
-                    "name": "XYZ",
-                    "tag_line": null,
-                    "descriptions": [
-                        "A",
-                        "B"
-                    ],
-                    "primary_logo": {
-                        "key": "darul-maqaam/business/logo/KA-KA-Logo-1730278540853.png",
-                        "url": "https://hotch-potch-2016.s3.us-east-2.amazonaws.com/darul-maqaam/business/logo/KA-KA-Logo-1730278540853.png"
-                    },
-                    "secondary_logo": null,
-                    "email": "xyz@gmail.com",
-                    "web_mail": "info@abc.com",
-                    "primary_phone": "01758474747",
-                    "secondary_phone": "01450000000",
-                    "primary_tel": "+889985458545",
-                    "secondary_tel": "4529825222",
-                    "footer_links": [
-                        {
-                            "url": "https://abcd.com",
-                            "label": "ABC"
-                        }
-                    ],
-                    "footer_get_us": [
-                        {
-                            "url": "https://abcd.com",
-                            "label": "ABC"
-                        }
-                    ],
-                    "createdAt": "2024-10-30T05:10:05.957Z",
-                    "updatedAt": "2024-10-30T08:55:44.354Z"
-                },
-                "location": {
-                    "id": "51114750-0c45-4b79-b95f-eb13d3aca44e",
-                    "countryId": "091de05d-1cf7-4d80-9605-3ecad299e8af",
-                    "state": "Dhaka",
-                    "city": "Uttara",
-                    "address_line": "abcd road, sector-03",
-                    "createdAt": "2024-10-30T05:15:59.395Z",
-                    "updatedAt": "2024-10-30T05:15:59.395Z",
-                    "country": {
-                        "id": "091de05d-1cf7-4d80-9605-3ecad299e8af",
-                        "name": "Bangladesh",
-                        "symbol": "https://hotch-potch-2016.s3.us-east-2.amazonaws.com/default/symbol/Bangladesh_Flag.png",
-                        "bucket_pathname": "default/symbol/Bangladesh_Flag.png",
-                        "currency": "BDT",
-                        "code": "088",
-                        "iso3": "DB",
-                        "phone_code": "+88",
-                        "status": "ACTIVATED",
-                        "isDeleted": false,
-                        "createdAt": "2024-10-20T05:30:37.999Z",
-                        "updatedAt": "2024-10-30T05:43:07.363Z"
-                    }
-                }
-            }
-        ]
-    }
-}
-```
-
-### (c) Get single branch
-
-- #### Endpoint: `/api/v1/system/branch/id`
-- #### Method: `GET`
-
-- #### Response:
-
-```json
-{
-    "success": true,
-    "message": "Branch is fetched successfully!",
-    "data": {
+  "success": true,
+  "message": "Branches are fetched successfully!",
+  "data": {
+    "meta": {
+      "page": 1,
+      "limit": 10,
+      "total": 1
+    },
+    "data": [
+      {
         "id": "088b2e4e-2720-41ef-a31d-b40eba3c9cc3",
         "name": "Uttara",
         "businessId": "095f7b63-3816-40b9-a47b-4fcf5d2ca133",
@@ -843,69 +727,153 @@ The reason for business configuration is when creating a business so that the sy
         "createdAt": "2024-10-30T05:15:59.395Z",
         "updatedAt": "2024-10-30T05:18:44.164Z",
         "business": {
-            "id": "095f7b63-3816-40b9-a47b-4fcf5d2ca133",
-            "locationId": "a35338d5-163e-490b-aa81-d7b184e9b8dd",
-            "socialLinkId": "0f6c38dd-5c9f-459e-8433-830a026eeeba",
-            "name": "XYZ",
-            "tag_line": null,
-            "descriptions": [
-                "A",
-                "B"
-            ],
-            "primary_logo": {
-                "key": "darul-maqaam/business/logo/KA-KA-Logo-1730278540853.png",
-                "url": "https://hotch-potch-2016.s3.us-east-2.amazonaws.com/darul-maqaam/business/logo/KA-KA-Logo-1730278540853.png"
-            },
-            "secondary_logo": null,
-            "email": "xyz@gmail.com",
-            "web_mail": "info@abc.com",
-            "primary_phone": "01758474747",
-            "secondary_phone": "01450000000",
-            "primary_tel": "+889985458545",
-            "secondary_tel": "4529825222",
-            "footer_links": [
-                {
-                    "url": "https://abcd.com",
-                    "label": "ABC"
-                }
-            ],
-            "footer_get_us": [
-                {
-                    "url": "https://abcd.com",
-                    "label": "ABC"
-                }
-            ],
-            "createdAt": "2024-10-30T05:10:05.957Z",
-            "updatedAt": "2024-10-30T08:55:44.354Z"
+          "id": "095f7b63-3816-40b9-a47b-4fcf5d2ca133",
+          "locationId": "a35338d5-163e-490b-aa81-d7b184e9b8dd",
+          "socialLinkId": "0f6c38dd-5c9f-459e-8433-830a026eeeba",
+          "name": "XYZ",
+          "tag_line": null,
+          "descriptions": ["A", "B"],
+          "primary_logo": {
+            "key": "darul-maqaam/business/logo/KA-KA-Logo-1730278540853.png",
+            "url": "https://hotch-potch-2016.s3.us-east-2.amazonaws.com/darul-maqaam/business/logo/KA-KA-Logo-1730278540853.png"
+          },
+          "secondary_logo": null,
+          "email": "xyz@gmail.com",
+          "web_mail": "info@abc.com",
+          "primary_phone": "01758474747",
+          "secondary_phone": "01450000000",
+          "primary_tel": "+889985458545",
+          "secondary_tel": "4529825222",
+          "footer_links": [
+            {
+              "url": "https://abcd.com",
+              "label": "ABC"
+            }
+          ],
+          "footer_get_us": [
+            {
+              "url": "https://abcd.com",
+              "label": "ABC"
+            }
+          ],
+          "createdAt": "2024-10-30T05:10:05.957Z",
+          "updatedAt": "2024-10-30T08:55:44.354Z"
         },
         "location": {
-            "id": "51114750-0c45-4b79-b95f-eb13d3aca44e",
-            "countryId": "091de05d-1cf7-4d80-9605-3ecad299e8af",
-            "state": "Dhaka",
-            "city": "Uttara",
-            "address_line": "abcd road, sector-03",
-            "createdAt": "2024-10-30T05:15:59.395Z",
-            "updatedAt": "2024-10-30T05:15:59.395Z",
-            "country": {
-                "id": "091de05d-1cf7-4d80-9605-3ecad299e8af",
-                "name": "Bangladesh",
-                "symbol": "https://hotch-potch-2016.s3.us-east-2.amazonaws.com/default/symbol/Bangladesh_Flag.png",
-                "bucket_pathname": "default/symbol/Bangladesh_Flag.png",
-                "currency": "BDT",
-                "code": "088",
-                "iso3": "DB",
-                "phone_code": "+88",
-                "status": "ACTIVATED",
-                "isDeleted": false,
-                "createdAt": "2024-10-20T05:30:37.999Z",
-                "updatedAt": "2024-10-30T05:43:07.363Z"
-            }
+          "id": "51114750-0c45-4b79-b95f-eb13d3aca44e",
+          "countryId": "091de05d-1cf7-4d80-9605-3ecad299e8af",
+          "state": "Dhaka",
+          "city": "Uttara",
+          "address_line": "abcd road, sector-03",
+          "createdAt": "2024-10-30T05:15:59.395Z",
+          "updatedAt": "2024-10-30T05:15:59.395Z",
+          "country": {
+            "id": "091de05d-1cf7-4d80-9605-3ecad299e8af",
+            "name": "Bangladesh",
+            "symbol": "https://hotch-potch-2016.s3.us-east-2.amazonaws.com/default/symbol/Bangladesh_Flag.png",
+            "bucket_pathname": "default/symbol/Bangladesh_Flag.png",
+            "currency": "BDT",
+            "code": "088",
+            "iso3": "DB",
+            "phone_code": "+88",
+            "status": "ACTIVATED",
+            "isDeleted": false,
+            "createdAt": "2024-10-20T05:30:37.999Z",
+            "updatedAt": "2024-10-30T05:43:07.363Z"
+          }
         }
-    }
+      }
+    ]
+  }
 }
 ```
 
+### (c) Get single branch
 
+- #### Endpoint: `/api/v1/system/branch/id`
+- #### Method: `GET`
+
+- #### Response:
+
+```json
+{
+  "success": true,
+  "message": "Branch is fetched successfully!",
+  "data": {
+    "id": "088b2e4e-2720-41ef-a31d-b40eba3c9cc3",
+    "name": "Uttara",
+    "businessId": "095f7b63-3816-40b9-a47b-4fcf5d2ca133",
+    "locationId": "51114750-0c45-4b79-b95f-eb13d3aca44e",
+    "email": "uttara.abc@gmail.com",
+    "web_mail": "uttara@abc.com.bd",
+    "primary_phone": "01700000000",
+    "secondary_phone": null,
+    "primary_tel": null,
+    "secondary_tel": null,
+    "summary": "",
+    "status": "ACTIVATED",
+    "isDeleted": false,
+    "createdAt": "2024-10-30T05:15:59.395Z",
+    "updatedAt": "2024-10-30T05:18:44.164Z",
+    "business": {
+      "id": "095f7b63-3816-40b9-a47b-4fcf5d2ca133",
+      "locationId": "a35338d5-163e-490b-aa81-d7b184e9b8dd",
+      "socialLinkId": "0f6c38dd-5c9f-459e-8433-830a026eeeba",
+      "name": "XYZ",
+      "tag_line": null,
+      "descriptions": ["A", "B"],
+      "primary_logo": {
+        "key": "darul-maqaam/business/logo/KA-KA-Logo-1730278540853.png",
+        "url": "https://hotch-potch-2016.s3.us-east-2.amazonaws.com/darul-maqaam/business/logo/KA-KA-Logo-1730278540853.png"
+      },
+      "secondary_logo": null,
+      "email": "xyz@gmail.com",
+      "web_mail": "info@abc.com",
+      "primary_phone": "01758474747",
+      "secondary_phone": "01450000000",
+      "primary_tel": "+889985458545",
+      "secondary_tel": "4529825222",
+      "footer_links": [
+        {
+          "url": "https://abcd.com",
+          "label": "ABC"
+        }
+      ],
+      "footer_get_us": [
+        {
+          "url": "https://abcd.com",
+          "label": "ABC"
+        }
+      ],
+      "createdAt": "2024-10-30T05:10:05.957Z",
+      "updatedAt": "2024-10-30T08:55:44.354Z"
+    },
+    "location": {
+      "id": "51114750-0c45-4b79-b95f-eb13d3aca44e",
+      "countryId": "091de05d-1cf7-4d80-9605-3ecad299e8af",
+      "state": "Dhaka",
+      "city": "Uttara",
+      "address_line": "abcd road, sector-03",
+      "createdAt": "2024-10-30T05:15:59.395Z",
+      "updatedAt": "2024-10-30T05:15:59.395Z",
+      "country": {
+        "id": "091de05d-1cf7-4d80-9605-3ecad299e8af",
+        "name": "Bangladesh",
+        "symbol": "https://hotch-potch-2016.s3.us-east-2.amazonaws.com/default/symbol/Bangladesh_Flag.png",
+        "bucket_pathname": "default/symbol/Bangladesh_Flag.png",
+        "currency": "BDT",
+        "code": "088",
+        "iso3": "DB",
+        "phone_code": "+88",
+        "status": "ACTIVATED",
+        "isDeleted": false,
+        "createdAt": "2024-10-20T05:30:37.999Z",
+        "updatedAt": "2024-10-30T05:43:07.363Z"
+      }
+    }
+  }
+}
+```
 
 ### (d) Update branch
 
@@ -917,15 +885,15 @@ The reason for business configuration is when creating a business so that the sy
 | Parameter    | Type     | Description                                    |
 | :----------- | :------- | :--------------------------------------------- |
 | `auth_token` | `string` | **User Role Required :** **`DEV_SUPER_ADMIN`** |
-| `auth_token` | `string` | **User Role Required :** **`SUPER_ADMIN`** |
+| `auth_token` | `string` | **User Role Required :** **`SUPER_ADMIN`**     |
 
 - #### Sample Request Body:
 
 ```json
 {
-    "branch" : {
-        "name" : "ABCD"
-    }
+  "branch": {
+    "name": "ABCD"
+  }
 }
 ```
 
@@ -933,25 +901,25 @@ The reason for business configuration is when creating a business so that the sy
 
 ```json
 {
-    "success": true,
-    "message": "Branch is updated successfully!",
-    "data": {
-        "id": "088b2e4e-2720-41ef-a31d-b40eba3c9cc3",
-        "name": "ABCD",
-        "businessId": "095f7b63-3816-40b9-a47b-4fcf5d2ca133",
-        "locationId": "51114750-0c45-4b79-b95f-eb13d3aca44e",
-        "email": "uttara.abc@gmail.com",
-        "web_mail": "uttara@abc.com.bd",
-        "primary_phone": "01700000000",
-        "secondary_phone": null,
-        "primary_tel": null,
-        "secondary_tel": null,
-        "summary": "",
-        "status": "ACTIVATED",
-        "isDeleted": false,
-        "createdAt": "2024-10-30T05:15:59.395Z",
-        "updatedAt": "2024-10-30T09:12:52.231Z"
-    }
+  "success": true,
+  "message": "Branch is updated successfully!",
+  "data": {
+    "id": "088b2e4e-2720-41ef-a31d-b40eba3c9cc3",
+    "name": "ABCD",
+    "businessId": "095f7b63-3816-40b9-a47b-4fcf5d2ca133",
+    "locationId": "51114750-0c45-4b79-b95f-eb13d3aca44e",
+    "email": "uttara.abc@gmail.com",
+    "web_mail": "uttara@abc.com.bd",
+    "primary_phone": "01700000000",
+    "secondary_phone": null,
+    "primary_tel": null,
+    "secondary_tel": null,
+    "summary": "",
+    "status": "ACTIVATED",
+    "isDeleted": false,
+    "createdAt": "2024-10-30T05:15:59.395Z",
+    "updatedAt": "2024-10-30T09:12:52.231Z"
+  }
 }
 ```
 
@@ -965,35 +933,35 @@ The reason for business configuration is when creating a business so that the sy
 | Parameter    | Type     | Description                                    |
 | :----------- | :------- | :--------------------------------------------- |
 | `auth_token` | `string` | **User Role Required :** **`DEV_SUPER_ADMIN`** |
-| `auth_token` | `string` | **User Role Required :** **`SUPER_ADMIN`** |
+| `auth_token` | `string` | **User Role Required :** **`SUPER_ADMIN`**     |
 
 - #### Response:
 
 ```json
 {
-    "success": true,
-    "message": "Branch is deleted successfully!",
-    "data": {
-        "id": "088b2e4e-2720-41ef-a31d-b40eba3c9cc3",
-        "name": "ABCD",
-        "businessId": "095f7b63-3816-40b9-a47b-4fcf5d2ca133",
-        "locationId": "51114750-0c45-4b79-b95f-eb13d3aca44e",
-        "email": "uttara.abc@gmail.com",
-        "web_mail": "uttara@abc.com.bd",
-        "primary_phone": "01700000000",
-        "secondary_phone": null,
-        "primary_tel": null,
-        "secondary_tel": null,
-        "summary": "",
-        "status": "ACTIVATED",
-        "isDeleted": true,
-        "createdAt": "2024-10-30T05:15:59.395Z",
-        "updatedAt": "2024-10-30T09:14:09.575Z"
-    }
+  "success": true,
+  "message": "Branch is deleted successfully!",
+  "data": {
+    "id": "088b2e4e-2720-41ef-a31d-b40eba3c9cc3",
+    "name": "ABCD",
+    "businessId": "095f7b63-3816-40b9-a47b-4fcf5d2ca133",
+    "locationId": "51114750-0c45-4b79-b95f-eb13d3aca44e",
+    "email": "uttara.abc@gmail.com",
+    "web_mail": "uttara@abc.com.bd",
+    "primary_phone": "01700000000",
+    "secondary_phone": null,
+    "primary_tel": null,
+    "secondary_tel": null,
+    "summary": "",
+    "status": "ACTIVATED",
+    "isDeleted": true,
+    "createdAt": "2024-10-30T05:15:59.395Z",
+    "updatedAt": "2024-10-30T09:14:09.575Z"
+  }
 }
 ```
 
-### (f)  Change status
+### (f) Change status
 
 - #### Endpoint: `/api/v1/system/branch/status/:id`
 - #### Method: `PATCH`
@@ -1003,36 +971,35 @@ The reason for business configuration is when creating a business so that the sy
 | Parameter    | Type     | Description                                    |
 | :----------- | :------- | :--------------------------------------------- |
 | `auth_token` | `string` | **User Role Required :** **`DEV_SUPER_ADMIN`** |
-| `auth_token` | `string` | **User Role Required :** **`SUPER_ADMIN`** |
+| `auth_token` | `string` | **User Role Required :** **`SUPER_ADMIN`**     |
 
 - #### Response:
 
 ```json
 {
-    "success": true,
-    "message": "Branch status is changed successfully!",
-    "data": {
-        "id": "088b2e4e-2720-41ef-a31d-b40eba3c9cc3",
-        "name": "ABCD",
-        "businessId": "095f7b63-3816-40b9-a47b-4fcf5d2ca133",
-        "locationId": "51114750-0c45-4b79-b95f-eb13d3aca44e",
-        "email": "uttara.abc@gmail.com",
-        "web_mail": "uttara@abc.com.bd",
-        "primary_phone": "01700000000",
-        "secondary_phone": null,
-        "primary_tel": null,
-        "secondary_tel": null,
-        "summary": "",
-        "status": "BLOCKED",
-        "isDeleted": false,
-        "createdAt": "2024-10-30T05:15:59.395Z",
-        "updatedAt": "2024-10-30T09:17:43.973Z"
-    }
+  "success": true,
+  "message": "Branch status is changed successfully!",
+  "data": {
+    "id": "088b2e4e-2720-41ef-a31d-b40eba3c9cc3",
+    "name": "ABCD",
+    "businessId": "095f7b63-3816-40b9-a47b-4fcf5d2ca133",
+    "locationId": "51114750-0c45-4b79-b95f-eb13d3aca44e",
+    "email": "uttara.abc@gmail.com",
+    "web_mail": "uttara@abc.com.bd",
+    "primary_phone": "01700000000",
+    "secondary_phone": null,
+    "primary_tel": null,
+    "secondary_tel": null,
+    "summary": "",
+    "status": "BLOCKED",
+    "isDeleted": false,
+    "createdAt": "2024-10-30T05:15:59.395Z",
+    "updatedAt": "2024-10-30T09:17:43.973Z"
+  }
 }
 ```
 
 ###
-
 
 ## 2. User Management Configuration for "User Management Module":
 
@@ -1567,7 +1534,7 @@ The reason for department configuration is when creating a employee so that the 
 | Parameter    | Type     | Description                                    |
 | :----------- | :------- | :--------------------------------------------- |
 | `auth_token` | `string` | **User Role Required :** **`DEV_SUPER_ADMIN`** |
-| `auth_token` | `string` | **User Role Required :** **`SUPER_ADMIN`** |
+| `auth_token` | `string` | **User Role Required :** **`SUPER_ADMIN`**     |
 
 - #### Sample Request Body:
 
@@ -1605,7 +1572,7 @@ The reason for department configuration is when creating a employee so that the 
 | Parameter    | Type     | Description                                    |
 | :----------- | :------- | :--------------------------------------------- |
 | `auth_token` | `string` | **User Role Required :** **`DEV_SUPER_ADMIN`** |
-| `auth_token` | `string` | **User Role Required :** **`SUPER_ADMIN`** |
+| `auth_token` | `string` | **User Role Required :** **`SUPER_ADMIN`**     |
 
 - #### Query Parameter:
 
@@ -1686,7 +1653,6 @@ The reason for department configuration is when creating a employee so that the 
 }
 ```
 
-
 ### (d) Update department
 
 - #### Endpoint: `/api/v1/system/department/:departmentId`
@@ -1697,7 +1663,7 @@ The reason for department configuration is when creating a employee so that the 
 | Parameter    | Type     | Description                                    |
 | :----------- | :------- | :--------------------------------------------- |
 | `auth_token` | `string` | **User Role Required :** **`DEV_SUPER_ADMIN`** |
-| `auth_token` | `string` | **User Role Required :** **`SUPER_ADMIN`** |
+| `auth_token` | `string` | **User Role Required :** **`SUPER_ADMIN`**     |
 
 - #### Sample Request Body:
 
@@ -1734,7 +1700,7 @@ The reason for department configuration is when creating a employee so that the 
 | Parameter    | Type     | Description                                    |
 | :----------- | :------- | :--------------------------------------------- |
 | `auth_token` | `string` | **User Role Required :** **`DEV_SUPER_ADMIN`** |
-| `auth_token` | `string` | **User Role Required :** **`SUPER_ADMIN`** |
+| `auth_token` | `string` | **User Role Required :** **`SUPER_ADMIN`**     |
 
 - #### Response:
 
@@ -1773,7 +1739,7 @@ The reason for designation configuration is when creating a employee so that the
 | Parameter    | Type     | Description                                    |
 | :----------- | :------- | :--------------------------------------------- |
 | `auth_token` | `string` | **User Role Required :** **`DEV_SUPER_ADMIN`** |
-| `auth_token` | `string` | **User Role Required :** **`SUPER_ADMIN`** |
+| `auth_token` | `string` | **User Role Required :** **`SUPER_ADMIN`**     |
 
 - #### Sample Request Body:
 
@@ -1813,7 +1779,7 @@ The reason for designation configuration is when creating a employee so that the
 | Parameter    | Type     | Description                                    |
 | :----------- | :------- | :--------------------------------------------- |
 | `auth_token` | `string` | **User Role Required :** **`DEV_SUPER_ADMIN`** |
-| `auth_token` | `string` | **User Role Required :** **`SUPER_ADMIN`** |
+| `auth_token` | `string` | **User Role Required :** **`SUPER_ADMIN`**     |
 
 - #### Query Parameter:
 
@@ -1908,7 +1874,7 @@ The reason for designation configuration is when creating a employee so that the
 | Parameter    | Type     | Description                                    |
 | :----------- | :------- | :--------------------------------------------- |
 | `auth_token` | `string` | **User Role Required :** **`DEV_SUPER_ADMIN`** |
-| `auth_token` | `string` | **User Role Required :** **`SUPER_ADMIN`** |
+| `auth_token` | `string` | **User Role Required :** **`SUPER_ADMIN`**     |
 
 - #### Sample Request Body:
 
@@ -1946,7 +1912,7 @@ The reason for designation configuration is when creating a employee so that the
 | Parameter    | Type     | Description                                    |
 | :----------- | :------- | :--------------------------------------------- |
 | `auth_token` | `string` | **User Role Required :** **`DEV_SUPER_ADMIN`** |
-| `auth_token` | `string` | **User Role Required :** **`SUPER_ADMIN`** |
+| `auth_token` | `string` | **User Role Required :** **`SUPER_ADMIN`**     |
 
 - #### Response:
 

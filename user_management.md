@@ -8,11 +8,7 @@ The User Management of the Project Modules in the Management System Software all
 
 #### NOTE:
 
-1. `USER MANAGEMENT MODULE` is dependency on [**Common Configuration Module**](https://github.com/hotchpotch-innovations/KausarAssociateServer/blob/main/system_configuration.md).
-
-2. `USER MANAGEMENT MODULE` is dependency on [**User Management Configuration Module**](https://github.com/hotchpotch-innovations/KausarAssociateServer/blob/main/system_configuration.md).
-
-3. `SERVICE REQUEST MODULE` is dependency on **User Management Module**.
+1. `USER MANAGEMENT MODULE` is dependency on [**System Configuration Module**](https://github.com/Sayedfarabi/cms-api-documentation/blob/main/system_configuration.md).
 
 ## 1.1 User
 
